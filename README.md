@@ -1,87 +1,87 @@
-# WordPress Studio plugin
+# WordPress Studio
 
-Build, design, and manage WordPress sites from Codex in the ChatGPT app, Claude Code, Cursor, Grok
-Build, or Google Antigravity, with [WordPress Studio](https://wordpress.studio/). Ask for a site and Studio creates it on
-your computer, asks about the look and the layout with rendered previews, builds a block theme, and
-checks the result visually. Publish it to WordPress.com when you are ready.
+Build, design, and manage WordPress sites on your computer from Google Antigravity, with
+[WordPress Studio](https://wordpress.studio/). Ask for a site and Studio creates it locally, asks
+about the look and the layout with rendered previews, builds a block theme, and checks the result
+visually. Publish it to WordPress.com when you are ready.
 
-## Install
+## What you can do
 
-With the Studio app, open **Settings** → **MCP** and select **Connect** next to your agent app.
-Or run the steps for your app.
+- **Build a site from a conversation.** Describe the site, pick a design direction and a layout
+  from rendered previews, and Studio builds the block theme and the content.
+- **Change a local site.** Add pages and sections, adjust the design, install plugins, and update
+  content. Point at an element in the browser to say what to change.
+- **Check a site.** Run a speed audit or an on-page SEO audit and get a list of what to fix.
+- **Bring a site in.** Import a website from its URL into WordPress, or pull one of your
+  WordPress.com sites to work on it locally.
+- **Share and publish.** Create a preview link, or publish the site to WordPress.com.
 
-In Codex:
+## Before you start
 
-```bash
-codex plugin marketplace add Automattic/studio-plugins
-codex plugin add wp-studio@studio
-```
+- Google Antigravity on your computer. The plugin runs a local MCP server, so it works in the
+  Antigravity app, the Antigravity CLI and the IDE, not in Remote Agents.
+- Node.js 22 or later on your `PATH`. The plugin starts its server with `node`.
 
-Restart the ChatGPT app afterwards.
+You don't need the WordPress Studio app, and you don't need a WordPress.com account for local
+sites. To work on WordPress.com sites, create preview links, or publish, log in to WordPress.com
+when the agent asks.
 
-In Claude Code:
+## Get started
 
-```bash
-claude plugin marketplace add Automattic/studio-plugins
-claude plugin install wp-studio@studio
-```
+1. Install the **WordPress Studio** plugin and start a new conversation.
+2. Ask: **Build a WordPress site for my bakery on my computer.**
 
-Claude Code runs the plugin with the Node.js on your `PATH`, version 22 or later. In the Claude app,
-it works in the Code tab and in Cowork tasks on your computer, not in regular chats.
+The first time the plugin starts, it sets up the WordPress Studio CLI, which takes a few seconds,
+or a minute or two on Windows.
 
-In Cursor:
+## Starter prompts
 
-```bash
-git clone --depth 1 https://github.com/Automattic/studio-plugins
-mkdir -p ~/.cursor/plugins/local
-cp -R studio-plugins/wp-studio ~/.cursor/plugins/local/WordPress-Studio
-```
+- "Build a WordPress site for my bakery on my computer."
+- "Redesign the home page of my local Studio site."
+- "Check the speed and SEO of my local site and tell me what to fix."
 
-Restart Cursor afterwards. Cursor runs the plugin with the Node.js on your `PATH`, version 22 or
-later.
+## What the plugin includes
 
-In Grok Build:
+One MCP server, `wordpress-studio`, which runs the WordPress Studio CLI on your computer, and these
+skills:
 
-```bash
-grok plugin install Automattic/studio-plugins@claude-directory --trust
-```
-
-Grok Build runs the plugin with the Node.js on your `PATH`, version 22 or later.
-
-In Antigravity:
-
-```bash
-agy plugin install https://github.com/Automattic/studio-plugins/tree/trunk/wp-studio
-```
-
-Any other MCP client can run the server directly: add a stdio server named `wordpress-studio` that
-runs `studio mcp`.
-
-## Use
-
-Ask: **Build a WordPress site for my bakery.**
-
-In the ChatGPT app, open **WordPress** from the sidebar to see your local Studio sites and your WordPress.com sites. Each
-site has its own page: start or stop it, open WP Admin, run a speed or SEO audit, pull a live site
-into Studio, or log in to WordPress.com.
+| Skill | Use it to |
+| --- | --- |
+| `wordpress-studio` | Start any work on a local WordPress site |
+| `build-site` | Build or redesign a whole site |
+| `edit-manage-site` | Change and manage a local Studio site |
+| `edit-manage-remote-site` | Change and manage one of your WordPress.com sites |
+| `annotate` | Point at elements in the browser and leave feedback on them |
+| `liberate` | Import a website from its URL into WordPress |
+| `need-for-speed` | Audit a site's frontend performance |
+| `rank-me-up` | Audit a site's on-page SEO |
+| `taxonomist` | Clean up a site's categories |
+| `hosting-plans-helper` | Answer questions about WordPress.com plans |
+| `feedback` | Send feedback to the WordPress Studio team |
 
 ## The Studio CLI
 
-The plugin carries the Studio CLI of its own version. The copies in Anthropic's directory and
-Antigravity's marketplace are too small to carry it: the first time one starts, it downloads it from that version's
-[Studio release](https://github.com/Automattic/studio/releases) on GitHub and checks it against the
-SHA-256 it carries. The plugin unpacks the CLI on its first start, which takes a few seconds, or a
-minute or two on Windows, and it updates with the plugin. In Antigravity, the CLI is unpacked in the
-plugin's data folder. A Studio CLI from the desktop app or from
-npm is used instead when it is at least as recent. Like any Studio CLI outside the desktop app, it
-downloads PHP from Automattic's CDN (`appscdn.wordpress.com`) when it first starts a site. It
-connects to WordPress.com only for your WordPress.com sites, once you log in.
+The plugin runs the WordPress Studio CLI of its own version. The plugin in Antigravity's
+Marketplace is too small to carry it: the first time it starts, it downloads the CLI from that
+version's [Studio release](https://github.com/Automattic/studio/releases) on GitHub and checks it
+against the SHA-256 it carries. The CLI is unpacked in the plugin's data folder and updates with
+the plugin. A Studio CLI from the WordPress Studio app or from npm is used instead when it is at
+least as recent.
+
+The CLI downloads PHP from Automattic's CDN (`appscdn.wordpress.com`) when it first starts a site.
+It connects to WordPress.com only for your WordPress.com sites, once you log in.
 
 ## Telemetry
 
 The plugin itself sends no telemetry. The Studio CLI sends anonymous usage events to Automattic
 (Tracks), tied to a random install ID rather than to you or your WordPress.com account, plus
-anonymous usage counters. To turn the usage events off, set `"analyticsOptOut": true`
-in the `preferences` of `~/.studio/config.json`, or switch off analytics in the Studio desktop app's settings. See the
-[privacy policy](https://automattic.com/privacy/) and the
+anonymous usage counters. To turn the usage events off, set `"analyticsOptOut": true` in the
+`preferences` of `~/.studio/config.json`, or switch off analytics in the WordPress Studio app's
+settings. See the [privacy policy](https://automattic.com/privacy/) and the
 [terms of service](https://automattic.com/tos/).
+
+## Help
+
+- [Documentation](https://wordpress.studio/docs/mcp-on-studio/antigravity/)
+- [Support](https://developer.wordpress.com/contact/)
+- [Source](https://github.com/Automattic/studio)
