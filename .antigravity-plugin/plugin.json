@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wp-studio",
   "displayName": "WordPress Studio",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Build, design, and manage WordPress sites with WordPress Studio: create local sites with its design workflow, preview them, and publish to WordPress.com.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
